@@ -194,8 +194,11 @@ export function ChatbotWidget() {
       if (isDisposed) return;
       try {
         const rawUrl = (import.meta.env.VITE_WS_URL as string)?.trim();
-        const defaultWsUrl = 'wss://nai-chatbot.onrender.com/ws/chat';
-        let wsUrl = rawUrl || defaultWsUrl;
+        if (!rawUrl) {
+          console.error('VITE_WS_URL is not configured. Set it in the root .env file.');
+          return;
+        }
+        let wsUrl = rawUrl;
 
         if (wsUrl) {
           // Normalize protocol: http -> ws, https -> wss
